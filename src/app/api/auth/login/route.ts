@@ -2,17 +2,14 @@ import { NextRequest, NextResponse } from "next/server";
 import axios from "axios";
 
 export async function POST(request: NextRequest) {
-  console.log("BFF_URL:", process.env.BFF_URL);
-  console.log(
-    "All env:",
-    Object.keys(process.env).filter((k) => k.includes("BFF")),
-  );
   try {
     const body = await request.json();
+    const clientIp = request.headers.get("x-forwarded-for");
 
     const response = await axios.post(
       `${process.env.BFF_URL}/api/auth/login`,
       body,
+      { headers: clientIp ? { "X-Forwarded-For": clientIp } : {} },
     );
 
     const { accessToken, refreshToken, email, role } = response.data;
