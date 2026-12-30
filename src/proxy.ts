@@ -13,6 +13,9 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   const publicRoutes = ["/login", "/forgot-password"];
+  if (pathname === '/mercadopago/retorno') {
+      return NextResponse.next();
+  }
 
   // Se não tem token e está tentando acessar rota protegida
   if (!accessToken && !publicRoutes.includes(pathname)) {
