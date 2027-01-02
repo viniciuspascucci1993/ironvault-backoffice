@@ -104,7 +104,7 @@ export default async function SettingPage({
         </div>
       </div>
 
-            {/* Mercado Pago */}
+      {/* Mercado Pago */}
       {isMerchant && (
         <div className="bg-slate-800 rounded-xl border border-slate-700 p-6">
           <h2 className="text-white font-medium text-lg mb-6 flex items-center gap-2">
@@ -122,16 +122,18 @@ export default async function SettingPage({
       )}
 
       {/* API Key */}
-      <div className="bg-slate-800 rounded-xl border border-slate-700 p-6">
-        <h2 className="text-white font-medium text-lg mb-2 flex items-center gap-2">
-          <Key size={18} className="text-indigo-400" />
-          API Key
-        </h2>
-        <p className="text-slate-400 text-sm mb-6">
-          Use esta chave para integrar o IronVault ao seu e-commerce
-        </p>
-        <ApiKeyManager initialKey={currentApiKey} />
-      </div>
+      {isMerchant && (
+        <div className="bg-slate-800 rounded-xl border border-slate-700 p-6">
+          <h2 className="text-white font-medium text-lg mb-2 flex items-center gap-2">
+            <Key size={18} className="text-indigo-400" />
+            API Key
+          </h2>
+          <p className="text-slate-400 text-sm mb-6">
+            Use esta chave para integrar o IronVault ao seu e-commerce
+          </p>
+          <ApiKeyManager initialKey={currentApiKey} />
+        </div>
+      )}
     </div>
   );
 }
